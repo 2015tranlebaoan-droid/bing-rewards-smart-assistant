@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bing Rewards Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup">
+  <header class="topbar">
+    <div><p class="eyebrow">REWARDS COMPANION</p><h1>Bing Assistant</h1></div>
+    <span class="status-pill" id="statusPill">ĐANG TẮT</span>
+  </header>
+  <main>
+    <section class="panel">
+      <div class="switch-row">
+        <div><h2>Chế độ hỗ trợ</h2><p class="muted">Bật nhắc việc và quản lý danh sách tìm kiếm.</p></div>
+        <label class="switch" aria-label="Bật hoặc tắt chế độ hỗ trợ">
+          <input id="assistToggle" type="checkbox"><span class="slider"></span>
+        </label>
+      </div>
+      <p class="notice">Chế độ này không tự tạo lượt tìm kiếm hoặc tự cày điểm. Mỗi lượt tìm kiếm phải do bạn chủ động thực hiện.</p>
+    </section>
+    <section class="stats">
+      <div class="stat"><span id="taskCount">0</span><small>Chủ đề đã lưu</small></div>
+      <div class="stat"><span id="doneCount">0</span><small>Đã đánh dấu xong</small></div>
+    </section>
+    <section class="panel">
+      <h2>Tìm kiếm có chủ đích</h2>
+      <p class="muted">Thêm chủ đề bạn thực sự muốn tìm hiểu, sau đó mở từng tìm kiếm bằng nút bên dưới.</p>
+      <form id="topicForm" class="inline-form">
+        <input id="topicInput" maxlength="120" placeholder="Ví dụ: định lý Pythagore" required>
+        <button class="primary" type="submit">Thêm</button>
+      </form>
+      <ul id="topicList" class="topic-list"></ul>
+      <button id="openBing" class="secondary full">Mở Bing</button>
+    </section>
+    <button id="dashboardBtn" class="text-button">Mở bảng điều khiển đầy đủ ↗</button>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
