@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bing Rewards Smart Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard">
+  <header class="topbar">
+    <div><p class="eyebrow">LOCAL CONTROL CENTER</p><h1>Bing Rewards Smart Assistant</h1><p class="muted">Quản lý chủ đề tìm kiếm và hoạt động trên thiết bị này.</p></div>
+    <span class="status-pill" id="statusPill">ĐANG TẮT</span>
+  </header>
+  <div class="dashboard-grid">
+    <main>
+      <section class="panel">
+        <div class="switch-row">
+          <div><h2>Chế độ hỗ trợ</h2><p class="muted">Bật để sử dụng bảng nhắc việc và quản lý danh sách.</p></div>
+          <label class="switch"><input id="assistToggle" type="checkbox" aria-label="Bật hoặc tắt chế độ hỗ trợ"><span class="slider"></span></label>
+        </div>
+        <p class="notice">Không tự động gửi truy vấn, tạo lượt tìm kiếm lặp lại hoặc thao tác nhằm tăng điểm Rewards. Nút “Tìm” luôn mở một tìm kiếm cụ thể do bạn chọn.</p>
+      </section>
+      <section class="panel">
+        <h2>Danh sách chủ đề</h2>
+        <form id="topicForm" class="inline-form">
+          <input id="topicInput" maxlength="120" placeholder="Nhập chủ đề bạn muốn tìm hiểu" required>
+          <button class="primary" type="submit">Thêm chủ đề</button>
+        </form>
+        <ul id="topicList" class="topic-list"></ul>
+      </section>
+    </main>
+    <aside>
+      <section class="stats">
+        <div class="stat"><span id="taskCount">0</span><small>Tổng chủ đề</small></div>
+        <div class="stat"><span id="doneCount">0</span><small>Đã hoàn thành</small></div>
+      </section>
+      <section class="panel">
+        <h2>Nhật ký hoạt động</h2>
+        <ul id="activityList" class="log"></ul>
+      </section>
+      <section class="panel">
+        <h2>Thông tin</h2>
+        <p class="muted">Dữ liệu được lưu bằng chrome.storage.local trên trình duyệt. Tiện ích không đọc tài khoản, mật khẩu, cookie hoặc số dư Rewards.</p>
+        <button id="openBing" class="secondary full">Mở Bing</button>
+        <button id="clearDone" class="secondary full">Xóa chủ đề đã hoàn thành</button>
+      </section>
+    </aside>
+  </div>
+  <script src="storage.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
